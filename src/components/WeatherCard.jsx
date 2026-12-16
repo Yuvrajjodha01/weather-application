@@ -8,13 +8,31 @@ import {
   Thermometer
 } from "lucide-react";
 
-function WeatherCard({ weather }) {
+function WeatherCard({ weather, forecast })  {
 
   if (!weather) {
     return null;
   }
 
   const temperature = Math.round(weather.main.temp);
+
+  const today = new Date().toISOString().split("T")[0];
+
+  const todayForecast = forecast?.list?.filter((item) =>
+    item.dt_txt.startsWith(today)
+  ) || [];
+
+  const minTemp = todayForecast.length
+    ? Math.round(
+        Math.min(...todayForecast.map((item) => item.main.temp_min))
+      )
+    : Math.round(weather.main.temp_min);
+
+  const maxTemp = todayForecast.length
+    ? Math.round(
+        Math.max(...todayForecast.map((item) => item.main.temp_max))
+      )
+    : Math.round(weather.main.temp_max);
 
   const feelsLike = Math.round(weather.main.feels_like);
 
@@ -27,6 +45,8 @@ function WeatherCard({ weather }) {
   const iconCode = weather.weather[0].icon;
 
   const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
+
+  
 
   return (
     <div className="weather-card">
@@ -47,6 +67,11 @@ function WeatherCard({ weather }) {
       <div className="temperature">
         <h1>{temperature}°C</h1>
         <p>{description}</p>
+      </div>
+
+      <div className="min-max-temp">
+        <p>Min: {minTemp}°C</p>
+        <p>Max: {maxTemp}°C</p>
       </div>
 
       <div className="weather-details">

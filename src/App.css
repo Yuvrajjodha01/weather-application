@@ -499,3 +499,19 @@
 .theme-toggle {
   cursor: pointer;
 }
+
+.min-max-temp {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 15px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dark-mode .min-max-temp p {
+  color: #f8fafc;
+}
+
+
+

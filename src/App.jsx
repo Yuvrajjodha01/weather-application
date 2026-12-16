@@ -33,12 +33,12 @@ function App() {
     return savedCities ? JSON.parse(savedCities) : [];
     });
 
-   const [darkMode, setDarkMode] = useState(() => {
+  const [darkMode, setDarkMode] = useState(() => {
   return localStorage.getItem("darkMode") === "true";
 }); 
 
   // Function to search weather
- const handleSearch = useCallback(async (city) => {
+  const handleSearch = useCallback(async (city) => {
   try {
     setSelectedCity(city);
     setLoading(true);
@@ -162,7 +162,7 @@ function App() {
         {error && <p className="error-message">{error}</p>}
 
         {!loading && weather && (
-          <WeatherCard weather={weather} />
+          <WeatherCard weather={weather} forecast={forecast} />
         )}
 
       </main>
